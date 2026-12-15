@@ -40,7 +40,9 @@ module "producer_vpc" {
       name        = "producer-vpc-firewall-http"
       target_tags = [var.producer_instance_tag]
       source_ranges = concat(
-        [var.proxy_only_subnet_cidr],  # proxy-only subnet (Envoy -> backend)
+        [
+          var.proxy_only_subnet_cidr # proxy-only subnet (Envoy -> backend)
+        ],
         var.health_check_source_ranges # GCP health check probe ranges
       )
       allow_list = [

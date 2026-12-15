@@ -26,6 +26,7 @@ resolves the load balancer's IP inside the peered networks.
 - [Inputs](#inputs)
 - [Outputs](#outputs)
 - [Usage](#usage)
+- [Screenshots](#screenshots)
 - [Security Considerations](#security-considerations)
 - [Cost Considerations](#cost-considerations)
 - [Known Limitations / TODOs](#known-limitations--todos)
@@ -186,6 +187,33 @@ terraform {
   }
 }
 ```
+
+## Screenshots
+
+### 1. Terraform Apply Output
+Successful provisioning of 30 resources and output of the internal load balancer VIP (`10.1.20.2`):
+
+![Terraform Apply Output](screenshots/Screenshot%20from%202026-10-19%2018-31-58.png)
+
+### 2. VPC Network Peering
+Active bidirectional VPC peering connections (`producer-consumer` and `consumer-producer`) in GCP Console:
+
+![VPC Network Peering](screenshots/Screenshot%20from%202026-10-19%2018-33-33.png)
+
+### 3. Compute Engine VM Instances
+Provisioned `consumer-instance` (`10.2.0.2`) and autoscaled MIG instances (`mig-4mtw`, `mig-94h4`) with private IPs only:
+
+![Compute Engine VM Instances](screenshots/Screenshot%20from%202026-10-19%2018-37-59.png)
+
+### 4. Connectivity Validation (Load Balancer VIP)
+Verifying cross-VPC HTTP access from `consumer-instance` directly to the internal load balancer IP (`10.1.20.2`):
+
+![Curl Internal LB IP](screenshots/Screenshot%20from%202026-10-19%2018-37-16.png)
+
+### 5. Private DNS Zone Resolution
+Verifying private Cloud DNS resolution (`internal.mohitd.xyz` -> `10.1.20.2`) from `consumer-instance`:
+
+![Curl Private DNS Name](screenshots/Screenshot%20from%202026-10-19%2018-37-33.png)
 
 ## Security Considerations
 
